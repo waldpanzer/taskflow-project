@@ -1,0 +1,322 @@
+/* =========================================================
+   TaskFlow — styles.css
+   Design direction: a calm "field notebook" feel — deep ink teal
+   on warm paper, with a mustard-gold accent reserved for priority
+   and progress signals. Signature element: the checkbox renders
+   as a hand-drawn-style tick mark rather than a generic checkmark
+   icon, and completed rows get a soft ink-strike.
+   ========================================================= */
+
+:root {
+  --paper: #FBF7EF;
+  --ink: #14302C;
+  --ink-soft: #4B635E;
+  --teal: #1F5C53;
+  --teal-deep: #0E3B34;
+  --gold: #C98A2C;
+  --gold-soft: #F1D9AE;
+  --line: #E1D7C2;
+  --danger: #A8432F;
+
+  --font-display: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+  --font-body: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+/* ---------------- Header ---------------- */
+.header__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.header__mark {
+  color: var(--gold);
+  font-size: 1.4rem;
+}
+
+.header__title {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  margin: 0;
+  letter-spacing: 0.5px;
+  color: var(--teal-deep);
+}
+
+.header__tagline {
+  margin: 0.4rem 0 1.5rem;
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 1rem 0;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat__value {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: var(--teal-deep);
+}
+
+.stat--accent .stat__value { color: var(--danger); }
+
+.stat__label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+
+/* ---------------- Composer (add task) ---------------- */
+.composer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.75rem 0 0.4rem;
+}
+
+.composer__input {
+  flex: 1 1 220px;
+  padding: 0.65rem 0.9rem;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.composer__select,
+.composer__date {
+  padding: 0.65rem 0.6rem;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.composer__input:focus,
+.composer__select:focus,
+.composer__date:focus,
+.composer__add:focus,
+.filter-btn:focus,
+.task__check:focus,
+.task__delete:focus {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.composer__add {
+  padding: 0.65rem 1.2rem;
+  background: var(--teal);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.composer__add:hover { background: var(--teal-deep); }
+
+.composer__error {
+  min-height: 1.2rem;
+  color: var(--danger);
+  font-size: 0.85rem;
+  margin: 0.3rem 0 0.5rem;
+}
+
+/* ---------------- Filters ---------------- */
+.filters {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1.2rem 0 1rem;
+}
+
+.filter-btn {
+  background: none;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  padding: 0.35rem 0.95rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.filter-btn.is-active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+
+/* ---------------- Task list ---------------- */
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.task {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--gold-soft);
+  border-radius: 8px;
+  padding: 0.75rem 0.9rem;
+}
+
+.task[data-priority="high"] { border-left-color: var(--danger); }
+.task[data-priority="medium"] { border-left-color: var(--gold); }
+.task[data-priority="low"] { border-left-color: var(--teal); }
+
+.task__check {
+  flex: 0 0 auto;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-top: 0.1rem;
+  border: 2px solid var(--teal);
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  position: relative;
+}
+
+.task__check::after {
+  content: "";
+  position: absolute;
+  left: 0.32rem;
+  top: 0.08rem;
+  width: 0.4rem;
+  height: 0.7rem;
+  border-right: 2px solid var(--teal);
+  border-bottom: 2px solid var(--teal);
+  transform: rotate(40deg);
+  opacity: 0;
+}
+
+.task.is-complete .task__check {
+  background: var(--teal);
+}
+.task.is-complete .task__check::after {
+  border-color: #fff;
+  opacity: 1;
+}
+
+.task__body { flex: 1 1 auto; min-width: 0; }
+
+.task__title {
+  margin: 0;
+  font-size: 1rem;
+  word-break: break-word;
+}
+
+.task.is-complete .task__title {
+  color: var(--ink-soft);
+  text-decoration: line-through;
+  text-decoration-color: var(--gold);
+}
+
+.task__meta {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.task__priority {
+  text-transform: capitalize;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: var(--teal-deep);
+}
+
+.task__delete {
+  flex: 0 0 auto;
+  background: none;
+  border: none;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0.2rem;
+}
+
+.task__delete:hover { color: var(--danger); }
+
+.empty-state {
+  text-align: center;
+  color: var(--ink-soft);
+  margin-top: 2.5rem;
+  font-style: italic;
+}
+
+.footer {
+  margin-top: 3rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+/* ---------------- Responsive behaviour ---------------- */
+@media (max-width: 560px) {
+  .header__title { font-size: 1.9rem; }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 0.8rem;
+  }
+
+  .composer {
+    flex-direction: column;
+  }
+
+  .composer__select,
+  .composer__date,
+  .composer__add,
+  .composer__input {
+    width: 100%;
+  }
+
+  .task {
+    padding: 0.65rem 0.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

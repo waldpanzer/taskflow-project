@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Stay on top of your day</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="page">
+
+    <!-- ===== Header / dashboard summary ===== -->
+    <header class="header">
+      <div class="header__brand">
+        <span class="header__mark">▣</span>
+        <h1 class="header__title">TaskFlow</h1>
+      </div>
+      <p class="header__tagline">A focused list for what actually needs doing today.</p>
+
+      <div class="stats" id="stats">
+        <div class="stat">
+          <span class="stat__value" id="stat-total">0</span>
+          <span class="stat__label">total</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value" id="stat-pending">0</span>
+          <span class="stat__label">pending</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value" id="stat-done">0</span>
+          <span class="stat__label">done</span>
+        </div>
+        <div class="stat stat--accent">
+          <span class="stat__value" id="stat-urgent">0</span>
+          <span class="stat__label">high priority</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== New task form ===== -->
+    <section class="composer" aria-label="Add a new task">
+      <input
+        type="text"
+        id="task-input"
+        class="composer__input"
+        placeholder="What do you need to get done?"
+        maxlength="120"
+      />
+      <select id="priority-input" class="composer__select" aria-label="Priority">
+        <option value="low">Low</option>
+        <option value="medium" selected>Medium</option>
+        <option value="high">High</option>
+      </select>
+      <input type="date" id="due-input" class="composer__date" aria-label="Due date" />
+      <button id="add-btn" class="composer__add">Add task</button>
+    </section>
+    <p class="composer__error" id="form-error" role="alert"></p>
+
+    <!-- ===== Filters ===== -->
+    <nav class="filters" aria-label="Filter tasks">
+      <button class="filter-btn is-active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="pending">Pending</button>
+      <button class="filter-btn" data-filter="completed">Completed</button>
+    </nav>
+
+    <!-- ===== Task list (populated dynamically by app.js) ===== -->
+    <main>
+      <ul class="task-list" id="task-list" aria-live="polite"></ul>
+      <p class="empty-state" id="empty-state" hidden>
+        Nothing here yet — add your first task above.
+      </p>
+    </main>
+
+    <footer class="footer">
+      <p>TaskFlow · built for Project Java and Web Development (DLBCSPJWD01)</p>
+    </footer>
+  </div>
+
+  <!-- Template for a single task row, cloned by JavaScript -->
+  <template id="task-template">
+    <li class="task" data-id="">
+      <button class="task__check" aria-label="Mark task complete"></button>
+      <div class="task__body">
+        <p class="task__title"></p>
+        <div class="task__meta">
+          <span class="task__priority"></span>
+          <span class="task__due"></span>
+        </div>
+      </div>
+      <button class="task__delete" aria-label="Delete task">✕</button>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
